@@ -1,0 +1,1 @@
+docker compose exec ros-noetic bash --login

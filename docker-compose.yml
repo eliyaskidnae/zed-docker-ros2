@@ -1,0 +1,53 @@
+services:
+  ub22:
+    build:
+      context: .
+      network: host  # to avoid DNS issues (configuration of our VMs)
+      dockerfile: Dockerfile
+      args:
+        UBUNTU: "22"
+    cap_add:
+      - NET_BIND_SERVICE
+    container_name: ros-noetic-ub22
+    command: python3 -m http.server 8080 --directory /home/build/catkin_ws/src/farming-gt-meta/weeding-app-build/www
+    environment:
+      - SSH_AUTH_SOCK=/ssh-agent
+      - DISPLAY=${DISPLAY}
+      - KEYCLOAK_USER=${KEYCLOAK_USER}
+      - KEYCLOAK_PASSWORD=${KEYCLOAK_PASSWORD}
+      - QT_X11_NO_MITSHM=1  # for rviz (qt)
+    volumes:
+      - $SSH_AUTH_SOCK:/ssh-agent
+      - ub22:/home/build
+      # Access x11 from within container (e.g. for rviz)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
+    network_mode: host  # To access the hosts display
+    tty: true
+    stdin_open: true
+  ub20:
+    build:
+      context: .
+      network: host  # to avoid DNS issues (configuration of our VMs)
+      dockerfile: Dockerfile
+      args:
+        UBUNTU: "20"
+    container_name: ros-noetic-ub20
+    environment:
+      - SSH_AUTH_SOCK=/ssh-agent
+      - DISPLAY=${DISPLAY}
+      - KEYCLOAK_USER=${KEYCLOAK_USER}
+      - KEYCLOAK_PASSWORD=${KEYCLOAK_PASSWORD}
+      - QT_X11_NO_MITSHM=1  # for rviz (qt)
+    volumes:
+      - $SSH_AUTH_SOCK:/ssh-agent
+      - ub20:/home/build
+      # Access x11 from within container (e.g. for rviz)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
+    network_mode: host  # To access the hosts display
+    tty: true
+    stdin_open: true
+volumes:
+  ub22:
+  ub20:

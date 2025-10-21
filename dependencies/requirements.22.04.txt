@@ -1,0 +1,2 @@
+fastkml==0.12
+geopandas==1.1.1
