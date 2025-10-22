@@ -1,4 +1,0 @@
-python3-pycryptodome
-fonts-ubuntu
-catkin
-pybind11-dev
